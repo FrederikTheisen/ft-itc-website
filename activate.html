@@ -44,7 +44,7 @@
         });
         if (response.ok) {
           activationStatus.textContent = 'Your email is verified.';
-          activationHelp.textContent = 'Your interpretation access code is being sent in a second email. Keep it private.';
+          activationHelp.textContent = 'Your interpretation access code will arrive in a separate email. If it does not arrive, check spam and submit the registration form again with the same address.';
           activationButton.hidden = true;
         } else if (response.status === 400 || response.status === 410) {
           showUnavailable();
@@ -55,7 +55,7 @@
         }
       } catch {
         activationStatus.textContent = 'Activation may have completed.';
-        activationHelp.textContent = 'Check for the separate access-code email. If it does not arrive within a few minutes, check junk mail or contact support.';
+        activationHelp.textContent = 'Check for the separate access-code email. If it does not arrive, check spam and return to registration to try again with the same address.';
         activationButton.hidden = true;
       } finally {
         clearTimeout(timeout);
